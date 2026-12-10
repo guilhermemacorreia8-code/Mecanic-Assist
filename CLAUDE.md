@@ -6,6 +6,34 @@ Documento de passagem (handoff) escrito em 10/12/2026 a partir de toda a convers
 
 ---------------------------------------------------------------------------
 
+## 0. Visão do produto — Mecanic Assist (decidido em 10/12/2026)
+
+O projeto cresceu: o painel S30 Dash passa a ser **uma das duas peças**. A outra é um **app no celular com IA**, um "mecânico/consultor de bolso" que acompanha o histórico do carro viagem a viagem. Repositório: `guilhermemacorreia8-code/Mecanic-Assist` (branch padrão `main`). **O usuário não usa mais o Antigravity: todo o trabalho é feito direto com o Claude Code** (nuvem no Mac do trabalho, local em casa).
+
+### Arquitetura (fechada)
+```
+ELM327 ──BT clássico──► ESP32 (painel) ──BLE──► App Android ──► IA (Claude API)
+                          └─ SD: CSV de cada viagem (backup)
+```
+- O ELM327 aceita uma conexão só e é dedicado ao painel → **o celular NÃO lê o OBD direto**; recebe tudo do ESP32 por **BLE** (ESP32 com BT clássico + BLE simultâneos: viável no papel, **precisa testar** memória na bancada).
+- O **painel continua autônomo** (mostra, alerta e grava no SD sem celular).
+- **Fim de viagem:** a ignição corta a energia do ESP32 na hora, então ele não consegue enviar nada depois. O ESP32 transmite **ao vivo** (~1 leitura/s) e **quem detecta o fim da viagem é o app** (BLE caiu e não voltou em ~3 min, por causa do start-stop). Se o celular não estava no carro, o CSV do SD é enviado na próxima ligação com o app conectado.
+- **App:** celular **Android** → **app web (PWA) em HTML/CSS/JS puro, com Web Bluetooth no Chrome**, sem loja. Deve rodar também na multimídia ADAK (Android 14).
+
+### IA (princípios fechados; detalhes a definir depois)
+- O modelo **não aprende sozinho**: cada análise começa do zero. "Ficar mais inteligente com o uso" = **o banco de dados cresce** e o código calcula um **perfil do "normal" deste carro** (ex.: faixa em que o líquido estabiliza, faixa usual da correção longa).
+- **Número quem calcula é o código; a IA interpreta.** A IA nunca recebe o banco inteiro: recebe um pacote enxuto com perfil + resumo da viagem + tendência + trechos relevantes de manuais (busca/RAG).
+- Ao fim de cada viagem: o app calcula o resumo (máx. do líquido, tempo >100 °C, médias STFT/LTFT, consumo, DTCs), guarda no histórico e chama a IA, que decide **se** vale avisar.
+- Camadas de conhecimento: manuais (proprietário/manutenção/oficina do Renegade 1.8 flex AT), defeitos conhecidos do modelo (**só com fonte**), histórico do carro (já registrar: válvula termostática e tampa do reservatório trocadas), observações do usuário.
+- **Em aberto:** onde os dados ficam (só no celular × backup na nuvem), como guardar a chave da API, formato do resumo (depende do log real do carro, etapa 2C).
+
+### Ordem de trabalho
+1. Firmware: 2A → 2B (OBD com mock) → **BLE enviando para o celular** → 2C (carro parado).
+2. App: receber, guardar e mostrar as viagens.
+3. IA: desenhar camadas, armazenamento e prompts (por último, porque depende do formato real dos dados).
+
+---------------------------------------------------------------------------
+
 ## 1. O que é
 
 Um painel pequeno, vertical, preso na **saída de ar do lado esquerdo do motorista** (por um suporte de celular simples de grampo), que funciona como **computador de bordo**: monitora o carro por OBD (leitor ELM327 Bluetooth), avisa quando as leituras parecerem ruins e ajuda a cuidar do carro (manutenção, histórico de viagens). Foco em **dados complementares ao painel original** (não quer RPM nem tensão de bateria como tela principal, porque já vê no carro) e em **defeitos recorrentes do modelo** (arrefecimento primeiro: já trocou válvula termostática e tampa do reservatório; mistura/correções de combustível; câmbio automático).
@@ -17,7 +45,7 @@ Um painel pequeno, vertical, preso na **saída de ar do lado esquerdo do motoris
 
 ## 2. Quem é o usuário e como ele quer trabalhar
 
-Astrofotógrafo brasileiro, faz hardware/firmware como hobby. **Não tem como instalar ferramentas no Mac do trabalho** (por isso o fluxo antigo: GitHub Actions compila, esptool-js grava pelo navegador). Em casa usa o **Google Antigravity** (IDE agêntico) — agora quer migrar o trabalho para o **Claude Code**.
+Astrofotógrafo brasileiro, faz hardware/firmware como hobby. **Não tem como instalar ferramentas no Mac do trabalho** (por isso o fluxo antigo: GitHub Actions compila, esptool-js grava pelo navegador). Usava o Google Antigravity; **desde 10/12/2026 trabalha só com o Claude Code** (ver §0).
 
 Regras de colaboração (ele pediu explicitamente):
 - Respostas **diretas e técnicas**, sem resumir demais; código **cirúrgico** (só o trecho relevante), a menos que ele peça o arquivo.
@@ -132,7 +160,7 @@ Camada 0,2 (tampa pode 0,24); linha 0,4; paredes **4**; topo/base 4; preenchimen
 ### Stack e build
 PlatformIO (`platform = espressif32@6.9.0`, `board = esp32dev`, framework Arduino) + **TFT_eSPI 2.5.43** configurada por `build_flags` (sem editar a biblioteca). Se as cores saírem invertidas, descomentar `-DTFT_INVERSION_ON=1`; se R/B trocados, `-DTFT_RGB_ORDER=TFT_BGR`.
 - **Sem instalar nada (fluxo do Mac do trabalho):** repositório GitHub `Mecanic-Assist`; `.github/workflows/build.yml` (na RAIZ do repositório, roda em `firmware/`) compila e gera `s30dash-completo.bin` (artefato); depois gravar com **esptool-js** (`espressif.github.io/esptool-js`) no endereço **0x0**. Ver `firmware/LEIA-ME.md`.
-- **Em casa:** `pio run` / `pio run -t upload` pelo Claude Code ou Antigravity.
+- **Em casa:** `pio run` / `pio run -t upload` pelo Claude Code.
 - Cabo USB **precisa ser de dados**.
 
 ### Arquitetura (etapa 1)
