@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mistura vertical</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&amp;family=Barlow+Condensed:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 240px; height: 320px; box-sizing: border-box; overflow: hidden; background: #05070A; color: #F2F5F7; font-family: 'Barlow Condensed', sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 28px; padding: 0 12px; box-sizing: border-box; border-bottom: 1px solid #1E2A33; font-weight: 600; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase">
+<span style="color: #19C3E6">Mistura</span>
+<span style="display: flex; align-items: center; gap: 6px; color: #8FA0AD"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC84"></span>OBD</span>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; top: 36px; display: flex; flex-direction: column; gap: 10px">
+<div>
+<div style="font-size: 14px; line-height: 17px; letter-spacing: 0.12em; color: #8FA0AD">CORREÇÃO CURTA</div>
+<div style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 34px; line-height: 37px">+3,1<span style="font-size: 20px; font-weight: 500; color: #8FA0AD"> %</span></div>
+<div style="position: relative; height: 8px; background: #1E2A33; border-radius: 4px; margin-top: 4px"><span style="position: absolute; left: 50%; top: 0; bottom: 0; width: 13px; background: #19C3E6"></span><span style="position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #F2F5F7"></span></div>
+</div>
+<div>
+<div style="font-size: 14px; line-height: 17px; letter-spacing: 0.12em; color: #8FA0AD">CORREÇÃO LONGA</div>
+<div style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 34px; line-height: 37px">−1,6<span style="font-size: 20px; font-weight: 500; color: #8FA0AD"> %</span></div>
+<div style="position: relative; height: 8px; background: #1E2A33; border-radius: 4px; margin-top: 4px"><span style="position: absolute; right: 50%; top: 0; bottom: 0; width: 7px; background: #19C3E6"></span><span style="position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #F2F5F7"></span></div>
+</div>
+<div>
+<div style="font-size: 14px; line-height: 17px; letter-spacing: 0.12em; color: #8FA0AD">ETANOL NO TANQUE</div>
+<div style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 34px; line-height: 37px">27<span style="font-size: 20px; font-weight: 500; color: #8FA0AD"> %</span></div>
+<div style="position: relative; height: 8px; background: #1E2A33; border-radius: 4px; margin-top: 4px"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 27%; background: #3DDC84; border-radius: 4px"></span></div>
+</div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; top: 268px; display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.08em; color: #8FA0AD"><span>CORREÇÃO: 0 = IDEAL</span><span>−25 · +25</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 10px">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #2B3A45"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #2B3A45"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #F2F5F7"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #2B3A45"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #2B3A45"></span>
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #2B3A45"></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":240,"height":320}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

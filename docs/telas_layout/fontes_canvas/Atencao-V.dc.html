@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atenção vertical</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&amp;family=Barlow+Condensed:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 240px; height: 320px; box-sizing: border-box; overflow: hidden; background: #05070A; color: #F2F5F7; font-family: 'Barlow Condensed', sans-serif">
+<div style="height: 54px; padding: 6px 12px; box-sizing: border-box; background: #FFB020; color: #1A1203; text-align: center">
+<div style="font-size: 20px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.1">⚠ ATENÇÃO</div>
+<div style="font-size: 16px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.1">Motor mais quente que o habitual</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 62px; text-align: center; font-size: 14px; letter-spacing: 0.12em; color: #8FA0AD">LÍQUIDO DO MOTOR</div>
+<div style="position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; align-items: baseline; gap: 6px">
+<span style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; color: #FFB020">106</span>
+<span style="font-family: 'Oxanium', sans-serif; font-weight: 500; font-size: 28px; color: #8FA0AD">°C</span>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; top: 176px">
+<div style="position: relative; display: flex; height: 10px">
+<span style="width: 33.3%; background: #19C3E6; opacity: 0.55"></span>
+<span style="width: 41.7%; background: #3DDC84; opacity: 0.8"></span>
+<span style="width: 8.3%; background: #FFB020"></span>
+<span style="width: 16.7%; background: #FF4D4D; opacity: 0.8"></span>
+<span style="position: absolute; left: 76.7%; top: -4px; width: 3px; height: 18px; margin-left: -1px; background: #F2F5F7"></span>
+</div>
+<div style="position: relative; height: 14px; margin-top: 4px; font-size: 13px; color: #8FA0AD">
+<span style="position: absolute; left: 0">60</span>
+<span style="position: absolute; left: 33.3%; transform: translateX(-50%)">80</span>
+<span style="position: absolute; left: 75%; transform: translateX(-50%)">105</span>
+<span style="position: absolute; right: 0">120</span>
+</div>
+</div>
+<div style="position: absolute; left: 10px; right: 10px; top: 228px; display: flex; gap: 8px">
+<div style="flex: 1; box-sizing: border-box; height: 52px; padding: 5px 10px; background: #0F1419; border: 1px solid #1E2A33; border-radius: 8px">
+<div style="font-size: 13px; line-height: 16px; white-space: nowrap; letter-spacing: 0.06em; color: #8FA0AD">ÓLEO CÂMBIO</div>
+<div style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 26px; line-height: 28px">88<span style="font-size: 15px; font-weight: 500; color: #8FA0AD"> °C</span></div>
+</div>
+<div style="flex: 1; box-sizing: border-box; height: 52px; padding: 5px 10px; background: #0F1419; border: 1px solid #1E2A33; border-radius: 8px">
+<div style="font-size: 13px; line-height: 16px; white-space: nowrap; letter-spacing: 0.06em; color: #8FA0AD">MÁX. VIAGEM</div>
+<div style="font-family: 'Oxanium', sans-serif; font-weight: 700; font-size: 26px; line-height: 28px">106<span style="font-size: 15px; font-weight: 500; color: #8FA0AD"> °C</span></div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 294px; text-align: center; font-size: 14px; letter-spacing: 0.12em; color: #19C3E6">CLIQUE NO DIAL: SILENCIAR 5 MIN</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":240,"height":320}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
