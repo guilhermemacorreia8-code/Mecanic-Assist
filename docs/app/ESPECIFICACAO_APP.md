@@ -29,7 +29,18 @@ Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · 
 
 ## 4. Telas
 
-### 4.1 Início
+### 4.1 Início — revisada e aprovada em 25/12/2026
+- **Quatro estados** (o código decide, não a IA), no selo e na frase do topo:
+  | Estado | Quando | Simples | Completo |
+  |---|---|---|---|
+  | Tudo certo (verde) | Nada pendente | "Seu carro está bem" | "Sistema em ordem · 0 códigos de falha" |
+  | Lembrete (âmbar) | Manutenção vencendo em até 30 dias ou 1.000 km | "A troca de óleo está chegando" | "1 lembrete · óleo em 350 km" |
+  | Atenção (laranja) | Algo fora do normal do carro sem urgência, ou código de falha leve | "Vale levar na oficina nos próximos dias" | Código e leitura |
+  | Alerta (vermelho) | Risco ao motor (superaquecimento, luz de injeção piscando) | "Pare assim que puder" | Valor e limite |
+- **Pontos padrão no carro:** motor (temperatura), bateria (tensão estimada), combustível (se o carro informar), óleo e pneus (lembretes), câmbio (códigos). Cor = estado do ponto; **o ponto mais urgente já vem selecionado**.
+- **Com o carro em movimento, o app não mostra detalhes:** a tela da viagem é o **painel**. O app mostra só "Gravando viagem" e os alertas graves; o Início completo aparece com o carro parado.
+- **Vários carros por conta**, com seletor no topo do Início, e **carro compartilhado** entre contas (o dono convida; ex.: Renegade do usuário e Compass da namorada).
+
 - Selo de estado: "1 lembrete", "Tudo certo", "Atenção" (cores: verde/âmbar/vermelho).
 - Título em uma frase: Simples ("Seu carro está bem") / Completo ("Sistema em ordem" + contagem de lembretes, códigos de falha, km do dia).
 - **Carro em 360°**: o carro **do modelo da pessoa**, sobre uma plataforma iluminada em fundo preto, gira com o dedo (inércia; gira devagar parado). **Pontos** sobre o carro: bateria, motor, óleo, pneus, combustível, câmbio (e outros que o carro informar). Toque no ponto → cartão de detalhe embaixo.
