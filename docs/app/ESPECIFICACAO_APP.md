@@ -58,11 +58,14 @@ Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · 
 - **Gasto:** quando o app percebe que o tanque subiu (nível de combustível, se o carro informar), **pergunta o preço do litro e o combustível**; até lá usa o último valor informado. Sem nível de combustível no carro: registro manual de abastecimento.
 - **GPS guardado por 90 dias** por padrão (ajustável; apagar a qualquer momento); resumos e números ficam para sempre.
 
-### 4.3 Manutenção
-- Itens com barra de prazo (km e/ou tempo, o que vencer primeiro): óleo e filtro, rodízio, filtro de ar, arrefecimento, fluido do câmbio, correia etc. — prazos da **base de veículos** (manual do modelo), ajustados para **uso normal × severo** pelo padrão das viagens.
-- "Marcar como feito" (com data, km e, opcionalmente, foto da nota/oficina e valor pago).
-- Histórico (ex.: Renegade do usuário: válvula termostática e tampa do reservatório trocadas).
-- Item sem prazo cadastrado aparece como "Confirmar no manual".
+### 4.3 Manutenção — revisada e aprovada em 25/12/2026
+- **Lista por urgência:** vencidos (vermelho) → chegando (âmbar) → em dia. Cada item: barra de prazo (km e tempo, o que vencer primeiro) e o intervalo do manual por escrito. Item sem prazo cadastrado: "Confirmar no manual".
+- **Avisos no celular:** 30 dias/1.000 km antes, 7 dias antes, no vencimento e **1×/semana enquanto vencido** (sem insistir mais).
+- **Cuidados rápidos** feitos pela própria pessoa, com **passo a passo ilustrado**: nível do líquido de arrefecimento (a cada 7 dias), calibrar pneus (a cada 15 dias, com a pressão do carro vinda da base), conferir nível do óleo.
+- **Uso normal × severo:** o app **aplica o cronograma severo sozinho e avisa o porquê** ("70% das viagens têm menos de 6 km"); a pessoa pode voltar ao normal.
+- **Marcar como feito:** data e km (automáticos), oficina e valor (opcionais), observação e **foto da nota lida pela IA** (preenche valor, itens e oficina; a pessoa confere; custo de centavos por nota).
+- **Histórico** com tudo o que foi feito (ex.: Renegade: válvula termostática e tampa do reservatório) e **total gasto no ano**.
+- **Futuro (fora do beta):** "Encontrar oficina" — próximas ou parceiras, possível receita por comissão.
 
 ### 4.4 Mecânico (IA)
 - Conversa com a IA que conhece o carro (modelo, manual, histórico, viagens recentes).
