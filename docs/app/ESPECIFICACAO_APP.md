@@ -67,11 +67,14 @@ Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · 
 - **Histórico** com tudo o que foi feito (ex.: Renegade: válvula termostática e tampa do reservatório) e **total gasto no ano**.
 - **Futuro (fora do beta):** "Encontrar oficina" — próximas ou parceiras, possível receita por comissão.
 
-### 4.4 Mecânico (IA)
-- Conversa com a IA que conhece o carro (modelo, manual, histórico, viagens recentes).
-- Perguntas prontas: "O que significa essa luz?", "Posso usar etanol direto?", "Quanto custa a próxima revisão?".
-- Respostas sempre com **o que fazer** e **quando procurar uma oficina**; nunca inventa dado do carro; deixa claro o que é estimativa.
-- (Futuro) foto da luz do painel ou de uma peça para a IA analisar.
+### 4.4 Mecânico (IA) — revisada e aprovada em 25/12/2026
+- **Contexto de cada conversa:** carro (modelo, ano, motor, km) + trechos relevantes do manual + histórico (manutenções, viagens recentes, "normal" do carro) + códigos de falha e alertas ativos. **Nunca inventa leitura do carro.**
+- **Tom segue o perfil:** Simples (sem jargão) ou Completo (técnico, com códigos e valores). Toda resposta termina com **o que fazer agora** e **quando procurar oficina**.
+- **Regras de segurança fixas:** com alerta vermelho ativo, a primeira frase é de segurança; nunca mandar seguir viagem com risco ao motor; nunca orientar mexer em peça quente ou sistema elétrico perigoso.
+- **Botão "Explicar"** em códigos de falha e alertas abre a conversa já com o contexto. Conversa salva por carro; não abre com o carro em movimento.
+- **Fotos na conversa** (luz do painel, vazamento, peça gasta) para a IA analisar.
+- **Uso justo: ~50 perguntas/mês** na assinatura; acima disso o app avisa e libera no mês seguinte.
+- **Preço de serviços:** a IA pode dar **faixa aproximada**, sempre marcada como variável por região e oficina.
 
 ### 4.5 Meu carro
 - Cadastro: marca, modelo, ano, motor/câmbio, km, última troca de óleo (atalho: VIN pelo OBD, quando o carro informa).
