@@ -10,25 +10,46 @@ Documento de passagem (handoff) escrito em 10/12/2026 a partir de toda a convers
 
 O projeto cresceu: o painel S30 Dash passa a ser **uma das duas peças**. A outra é um **app no celular com IA**, um "mecânico/consultor de bolso" que acompanha o histórico do carro viagem a viagem. Repositório: `guilhermemacorreia8-code/Mecanic-Assist` (branch padrão `main`). **O usuário não usa mais o Antigravity: todo o trabalho é feito direto com o Claude Code** (nuvem no Mac do trabalho, local em casa).
 
-### Arquitetura (fechada)
+### Arquitetura (fechada; hardware revisto em 25/12/2026 — ver "Hardware do protótipo")
 ```
-ELM327 ──BT clássico──► ESP32 (painel) ──BLE──► App Android ──► IA (Claude API)
-                          └─ SD: CSV de cada viagem (backup)
+Vgate iCar Pro (BLE 4.0) ──BLE──► Guition ESP32-S3 (painel) ──BLE──► App Android ──► seu servidor ──► IA (Claude API)
+                                    └─ cartão SD: CSV de cada viagem (backup)
 ```
-- O ELM327 aceita uma conexão só e é dedicado ao painel → **o celular NÃO lê o OBD direto**; recebe tudo do ESP32 por **BLE** (ESP32 com BT clássico + BLE simultâneos: viável no papel, **precisa testar** memória na bancada).
+- O leitor OBD aceita uma conexão só e é dedicado ao painel → **o celular NÃO lê o OBD direto**; recebe tudo do painel por **BLE**. O ESP32-S3 é cliente BLE do leitor e servidor BLE do celular ao mesmo tempo (a pilha suporta os dois papéis; **não testado**).
 - O **painel continua autônomo** (mostra, alerta e grava no SD sem celular).
-- **Fim de viagem:** a ignição corta a energia do ESP32 na hora, então ele não consegue enviar nada depois. O ESP32 transmite **ao vivo** (~1 leitura/s) e **quem detecta o fim da viagem é o app** (BLE caiu e não voltou em ~3 min, por causa do start-stop). Se o celular não estava no carro, o CSV do SD é enviado na próxima ligação com o app conectado.
-- **App:** celular **Android** → **app web (PWA) em HTML/CSS/JS puro, com Web Bluetooth no Chrome**, sem loja. Deve rodar também na multimídia ADAK (Android 14).
+- **Fim de viagem:** a ignição corta a energia do painel na hora, então ele não consegue enviar nada depois. O painel transmite **ao vivo** (~1 leitura/s) e **quem detecta o fim da viagem é o app** (BLE caiu e não voltou em ~3 min, por causa do start-stop). Se o celular não estava no carro, o CSV do SD é enviado na próxima ligação com o app conectado.
+- **App:** celular **Android** → **app web (PWA) em HTML/CSS/JS puro, com Web Bluetooth no Chrome**, instalado pelo site, sem loja. Deve rodar também na multimídia ADAK (Android 14). **Risco conhecido:** o Chrome pode cortar o BLE com a tela do celular apagada; para o produto, avaliar empacotar o mesmo código como APK baixado do site.
+
+### Hardware do protótipo (decidido em 25/12/2026, comprado no AliExpress, entrega prevista 07–12/01/2027)
+Substitui, **para o protótipo**, o ESP32-DevKitC + tela 2,4" + DS3231 + case 3D (§4–§6 ficam como histórico; peças guardadas).
+| Item | Escolha | Por quê |
+|---|---|---|
+| Tela/MCU | **Guition JC3248W535**, variante "ESP32-S3 3.5 Inch": 3,5" IPS 320×480 (controlador AXS15231B), toque capacitivo, 8 MB PSRAM, 16 MB flash, slot TF, USB-C, case plástico pronto (94,5 × 62 mm). ~R$ 172 com imposto | Já vem pronta com case (sem impressão 3D); 143 avaliações 4.9 |
+| Leitor OBD | **Vgate iCar Pro, variante BT 4.0 (BLE)**. ~R$ 140 com imposto | ESP32-S3 **não tem Bluetooth clássico** → o ELM327 v1.5 antigo (só clássico, só Android) não serve. Conferir BLE com o app nRF Connect quando chegar |
+| Cabo | USB-A → USB-C com ponta USB-C em 90°, 1 m | USB-A garante que a placa liga (C-C/PD pode não ligar placa sem resistores CC) |
+| Alimentação | USB do console do Renegade **ou** saída USB-A do carregador 12 V do usuário | A USB do console depende da instalação da multimídia ADAK: testar se carrega com o carro ligado e **corta ao desligar**; se não cortar ou não tiver energia, usar o carregador |
+- **Sem relógio (RTC), por decisão:** o painel conta o tempo desde que ligou; quando o celular conecta em qualquer momento da viagem, o app converte para hora real. Só viagens **inteiras** sem celular ficam com data aproximada (ordem e duração preservadas). O DS3231 pode ser adicionado depois no conector I²C, se fizer falta.
+- **Sem MPU6050** (decisão do usuário). Sem bateria de lítio (calor no painel).
+- **Consequências no firmware:** o código da etapa 1 (TFT_eSPI, 320×240, dial EC11 + K0) **não roda direto**: tela nova (AXS15231B, provavelmente via biblioteca do fabricante/LVGL — a confirmar), toque no lugar do dial/K0, layouts a adaptar de 320×240 para 480×320 (os desenhos se aproveitam). Pinagem dos conectores (I²C de 4 pinos etc.) a confirmar pelo esquema quando a placa chegar.
 
 ### IA (princípios fechados; detalhes a definir depois)
 - O modelo **não aprende sozinho**: cada análise começa do zero. "Ficar mais inteligente com o uso" = **o banco de dados cresce** e o código calcula um **perfil do "normal" deste carro** (ex.: faixa em que o líquido estabiliza, faixa usual da correção longa).
 - **Número quem calcula é o código; a IA interpreta.** A IA nunca recebe o banco inteiro: recebe um pacote enxuto com perfil + resumo da viagem + tendência + trechos relevantes de manuais (busca/RAG).
 - Ao fim de cada viagem: o app calcula o resumo (máx. do líquido, tempo >100 °C, médias STFT/LTFT, consumo, DTCs), guarda no histórico e chama a IA, que decide **se** vale avisar.
 - Camadas de conhecimento: manuais (proprietário/manutenção/oficina do Renegade 1.8 flex AT), defeitos conhecidos do modelo (**só com fonte**), histórico do carro (já registrar: válvula termostática e tampa do reservatório trocadas), observações do usuário.
-- **Em aberto:** onde os dados ficam (só no celular × backup na nuvem), como guardar a chave da API, formato do resumo (depende do log real do carro, etapa 2C).
+- **A IA não roda o tempo todo:** o código processa continuamente; a IA roda **1 vez por dia/viagem** sobre um resumo pronto, e sob demanda quando o usuário pergunta.
+- **Custo estimado (preços de tabela dez/2026, conferir antes de precificar):** por carro/mês, ~US$ 5 com Claude Opus 5.6 em tudo (análise diária ~20 mil tokens de entrada + ~2 mil de saída, mais ~10 perguntas); ~US$ 2,50 com Sonnet 5.6; ~US$ 0,15 com Haiku 5.5. Batch API (−50%), cache de prompt (instruções/manual iguais por modelo de carro) e triagem em camadas podem levar a ~US$ 1–3. **No protótipo: Opus 5.6 em tudo**; otimizar só com clientes e medição de qualidade.
+- **A chave da API nunca fica no app:** só o servidor fala com a API do Claude.
+- **Em aberto:** formato do resumo (depende do log real do carro, etapa 2C).
+
+### Produto e venda (visão, decidido em 25/12/2026)
+- Kit (tela + leitor OBD) para **vários carros com OBD2** + **assinatura mensal** do app com IA (faixa pensada: R$ 19,90–29,90).
+- **Venda por fora das lojas:** site próprio (compra do kit e assinatura via gateway de pagamento, ~4–5% por cobrança, tarifas não conferidas) + **servidor próprio** (dados dos clientes, controle de assinatura, chamadas à IA). App instalado pelo site (PWA ou APK).
+- **iPhone fica de fora por ora:** Safari não tem Web Bluetooth e iOS só instala pela App Store (exceto UE).
+- Pendências do produto: LGPD (termos e consentimento), hospedagem, perfis de veículo genéricos no firmware (não prender ao Renegade).
 
 ### Ordem de trabalho
-1. Firmware: 2A → 2B (OBD com mock) → **BLE enviando para o celular** → 2C (carro parado).
+1. Firmware (na Guition): primeira tela + toque → SD e persistência → OBD com mock → BLE com o Vgate e com o celular → carro parado com log bruto.
 2. App: receber, guardar e mostrar as viagens.
 3. IA: desenhar camadas, armazenamento e prompts (por último, porque depende do formato real dos dados).
 
@@ -56,7 +77,7 @@ Regras de colaboração (ele pediu explicitamente):
 - Peça **uma medida por vez** quando precisar de medida física (ele mede com paquímetro e manda foto); só avança quando você disser que a peça está "completa".
 - Imprime só em **PLA**, **Ender 3 V2** (Bowden), fatiador **Cura**; quer **o mínimo de suportes possível, de preferência nenhum**; tem **hot inserts de latão** (ver §6).
 
-## 3. Estado atual (10/12/2026) — o que está pronto e o que NÃO sei
+## 3. Estado atual (10/12/2026; para o hardware novo, ver §0 "Hardware do protótipo") — o que está pronto e o que NÃO sei
 
 | Item | Estado |
 |---|---|
@@ -226,10 +247,10 @@ docs/
 
 **Fora do pacote de propósito:** `Documento_ATPV-e.pdf` (documento do veículo, com dados pessoais — não coloque no repositório). **Não existem mais:** a conversa original em si (use este documento) e o contêiner de trabalho do chat (os scripts foram reconstruídos).
 
-## 9. Próximos passos sugeridos (um por vez, nesta ordem)
-1. Descobrir se a **etapa 2A** rodou e em qual pasta/repositório o firmware real do usuário está.
-2. Resolver a **gravação** (cabo de dados) e validar 2A na bancada.
-3. Escrever e aprovar com ele o prompt da **2B** (OBD com mock) — decisões primeiro, prompt depois, enxuto.
-4. Imprimir/validar o **case v5** (peça de teste de folga antes, se ele quiser) e modelar o **suporte da saída de ar**.
-5. Teste no carro parado (2C) com `OBD_LOG_RAW=1`.
-6. Só então: buzzer, LED, Wi-Fi, fontes com acento.
+## 9. Próximos passos sugeridos (um por vez, nesta ordem) — revisto em 25/12/2026
+1. Quando as peças chegarem: testar o Vgate com o **nRF Connect** (aparece como BLE?) e a **USB do console** (carrega com o carro ligado e corta ao desligar?).
+2. Ligar a **Guition** e mostrar a primeira tela com toque (descobrir biblioteca/pinagem pelo material do fabricante).
+3. Adaptar os layouts para 480×320 com navegação por toque; depois SD, persistência e OBD com mock.
+4. BLE: painel ↔ Vgate e painel ↔ celular.
+5. Teste no carro parado com log bruto; depois app (receber, guardar, mostrar viagens); depois IA.
+6. O case 3D e o suporte da saída de ar ficam suspensos (a Guition já tem case); falta só o suporte para prender a Guition na saída de ar.
