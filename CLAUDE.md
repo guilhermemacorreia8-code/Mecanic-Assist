@@ -8,6 +8,8 @@ Documento de passagem (handoff) escrito em 10/12/2026 a partir de toda a convers
 
 ## 0. Visão do produto — Mecanic Assist (decidido em 10/12/2026)
 
+**Nome provisório do produto: Zelo** (decidido em 25/12/2026; definitivo depois de checar INPI e domínio). Especificação do app: `docs/app/ESPECIFICACAO_APP.md`.
+
 O projeto cresceu: o painel S30 Dash passa a ser **uma das duas peças**. A outra é um **app no celular com IA**, um "mecânico/consultor de bolso" que acompanha o histórico do carro viagem a viagem. Repositório: `guilhermemacorreia8-code/Mecanic-Assist` (branch padrão `main`). **O usuário não usa mais o Antigravity: todo o trabalho é feito direto com o Claude Code** (nuvem no Mac do trabalho, local em casa).
 
 ### Arquitetura (fechada; hardware revisto em 25/12/2026 — ver "Hardware do protótipo")
@@ -18,7 +20,9 @@ Vgate iCar Pro (BLE 4.0) ──BLE──► Guition ESP32-S3 (painel) ──BLE�
 - O leitor OBD aceita uma conexão só e é dedicado ao painel → **o celular NÃO lê o OBD direto**; recebe tudo do painel por **BLE**. O ESP32-S3 é cliente BLE do leitor e servidor BLE do celular ao mesmo tempo (a pilha suporta os dois papéis; **não testado**).
 - O **painel continua autônomo** (mostra, alerta e grava no SD sem celular).
 - **Fim de viagem:** a ignição corta a energia do painel na hora, então ele não consegue enviar nada depois. O painel transmite **ao vivo** (~1 leitura/s) e **quem detecta o fim da viagem é o app** (BLE caiu e não voltou em ~3 min, por causa do start-stop). Se o celular não estava no carro, o CSV do SD é enviado na próxima ligação com o app conectado.
-- **App:** celular **Android** → **app web (PWA) em HTML/CSS/JS puro, com Web Bluetooth no Chrome**, instalado pelo site, sem loja. Deve rodar também na multimídia ADAK (Android 14). **Risco conhecido:** o Chrome pode cortar o BLE com a tela do celular apagada; para o produto, avaliar empacotar o mesmo código como APK baixado do site.
+- **App:** celular **Android**, HTML/CSS/JS puro **empacotado como APK com Capacitor** e baixado do site, sem loja (decidido em 25/12/2026). Motivo: PWA/Chrome corta **GPS e BLE com a tela apagada**; o APK mantém os dois em segundo plano (com notificação fixa). Custos: instalação por fontes desconhecidas (tutorial no site) e atualização própria. Deve rodar também na multimídia ADAK (Android 14).
+- **GPS do celular** grava o trajeto de cada viagem (mapa, "onde estacionei", km mais preciso); opcional e com consentimento (LGPD).
+- **Carro em 360° do modelo da pessoa** na tela inicial (protótipo com SUV genérico em wireframe, a refinar com modelo 3D sólido); risco de direito sobre o desenho dos carros de marca → licenciar, estilizar ou usar tipo de carroceria.
 
 ### Hardware do protótipo (decidido em 25/12/2026, comprado no AliExpress, entrega prevista 07–12/01/2027)
 Substitui, **para o protótipo**, o ESP32-DevKitC + tela 2,4" + DS3231 + case 3D (§4–§6 ficam como histórico; peças guardadas).

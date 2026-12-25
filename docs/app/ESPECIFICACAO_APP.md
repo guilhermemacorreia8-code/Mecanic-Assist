@@ -1,0 +1,97 @@
+# Zelo — especificação do app (v0, 25/12/2026)
+
+Nome **provisório**: **Zelo** (decidir depois se fica "Zelo", "Zelo Auto" etc.; falta checar INPI e domínio).
+Protótipo visual aprovado como ponto de partida: claude.ai/artifact/Mq5Pzwy1nYuWpumCkF6Kiz (privado do usuário).
+Simulação do painel em tamanho real: claude.ai/artifact/EQnRMsPXLBYbAWxdrLZYkF.
+
+Tudo aqui é proposta para aprovar por partes. O que depende do carro real (PIDs, faixas, formato do resumo) é **suposição** até o teste no carro.
+
+---
+
+## 1. Público e tom
+
+- Quem tem um carro bom e quer acompanhar o estado dele no dia a dia, **sem depender de mecânico nem de outra pessoa** — incluindo, e principalmente, quem não entende de carro (o caso das mulheres que dependem do marido/mecânico é central).
+- **Não** é para quem tuna carro. Visual escuro, tecnológico e limpo; texto em linguagem do dia a dia, sem jargão no perfil Simples, nunca condescendente.
+
+## 2. Plataforma
+
+- **App Android empacotado como APK**, baixado do site (sem loja), feito com **Capacitor**: o mesmo HTML/CSS/JS puro do app, dentro de um app nativo.
+  - Por quê: o Chrome/PWA **para GPS e Bluetooth com a tela apagada**; no APK dá para manter **GPS e BLE em segundo plano** (Android exige uma **notificação fixa** enquanto grava a viagem).
+  - Plugins nativos previstos: BLE (no lugar do Web Bluetooth), geolocalização em segundo plano, notificações locais, armazenamento local.
+- **Custos do APK por fora da loja** (a resolver no beta):
+  - Instalar exige liberar "apps de fontes desconhecidas" e o Android/Play Protect mostra alertas → **tutorial com imagens no site**; para o público leigo isso é atrito real. Reavaliar Play Store se atrapalhar as vendas.
+  - **Atualização não é automática** como no PWA → o app verifica versão no servidor e oferece baixar; conteúdo web pode vir do servidor (cuidado com segurança).
+- iPhone fora por ora (ver CLAUDE.md §0).
+
+## 3. Navegação
+
+Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · Meu carro**. Avisos importantes também chegam como **notificação**.
+
+## 4. Telas
+
+### 4.1 Início
+- Selo de estado: "1 lembrete", "Tudo certo", "Atenção" (cores: verde/âmbar/vermelho).
+- Título em uma frase: Simples ("Seu carro está bem") / Completo ("Sistema em ordem" + contagem de lembretes, códigos de falha, km do dia).
+- **Carro em 360°**: o carro **do modelo da pessoa**, sobre uma plataforma iluminada em fundo preto, gira com o dedo (inércia; gira devagar parado). **Pontos** sobre o carro: bateria, motor, óleo, pneus, combustível, câmbio (e outros que o carro informar). Toque no ponto → cartão de detalhe embaixo.
+  - Cada carro informa coisas diferentes: o ponto só aparece se houver dado (padrão OBD) ou lembrete (base de veículos). **Pressão dos pneus e "saúde da bateria" não são padrão OBD**: bateria = estimativa pela tensão; pneus = lembrete de rodízio, ou pressão se o modelo tiver comando conhecido.
+  - Desenho: no app real, **modelo 3D sólido** (linhas de trás escondidas, iluminação). **Risco de direito sobre o desenho dos carros de marca** (modelos 3D comprados costumam ser "uso editorial") → licenciar, criar contornos próprios estilizados ou começar por **tipo de carroceria** (SUV, sedã, hatch, picape). Confirmar com advogado.
+- Cartões rápidos: Simples (km e gasto de hoje) / Completo (líquido do motor, tensão, correção longa, consumo médio).
+- Estado da conexão com o painel.
+
+### 4.2 Viagens
+- Resumo da semana (km, gasto).
+- Lista por dia; cada viagem: origem → destino (pelo GPS), horário, duração, km, consumo, gasto estimado e **comentário da IA** (quando houver algo a dizer).
+- Detalhe da viagem: **mapa do trajeto** com trechos coloridos (consumo, temperatura), gráfico de temperatura/consumo no tempo, picos, códigos de falha que apareceram.
+- Recursos do GPS: "onde estacionei", km mais preciso para os lembretes.
+
+### 4.3 Manutenção
+- Itens com barra de prazo (km e/ou tempo, o que vencer primeiro): óleo e filtro, rodízio, filtro de ar, arrefecimento, fluido do câmbio, correia etc. — prazos da **base de veículos** (manual do modelo), ajustados para **uso normal × severo** pelo padrão das viagens.
+- "Marcar como feito" (com data, km e, opcionalmente, foto da nota/oficina e valor pago).
+- Histórico (ex.: Renegade do usuário: válvula termostática e tampa do reservatório trocadas).
+- Item sem prazo cadastrado aparece como "Confirmar no manual".
+
+### 4.4 Mecânico (IA)
+- Conversa com a IA que conhece o carro (modelo, manual, histórico, viagens recentes).
+- Perguntas prontas: "O que significa essa luz?", "Posso usar etanol direto?", "Quanto custa a próxima revisão?".
+- Respostas sempre com **o que fazer** e **quando procurar uma oficina**; nunca inventa dado do carro; deixa claro o que é estimativa.
+- (Futuro) foto da luz do painel ou de uma peça para a IA analisar.
+
+### 4.5 Meu carro
+- Cadastro: marca, modelo, ano, motor/câmbio, km, última troca de óleo (atalho: VIN pelo OBD, quando o carro informa).
+- Painel: parear, estado, versão do firmware.
+- **Perfil Simples × Completo** (vale no app e no painel).
+- Avisos no celular: problemas sérios, lembretes, resumo de cada viagem.
+- Privacidade: GPS liga/desliga, apagar histórico, quem tem acesso ao carro (casal/família).
+- Assinatura (beta em diante).
+
+## 5. Fluxos principais
+
+1. **Primeiro uso:** baixar APK pelo site → criar conta → cadastrar carro → parear o painel (BLE) → conceder permissões (Bluetooth, localização "o tempo todo", notificações) com explicação de por que cada uma.
+2. **Viagem:** ignição liga → painel liga e conecta ao leitor OBD → celular conecta ao painel → app grava OBD (~1/s) + GPS → painel mostra e alerta mesmo sem celular.
+3. **Fim de viagem:** BLE cai e não volta em ~3 min (start-stop) → app fecha a viagem, calcula o resumo, sincroniza com o servidor → servidor chama a IA (1×/viagem ou /dia) → se houver algo, notificação + comentário na viagem.
+4. **Viagem sem celular:** painel grava no SD → envia na próxima conexão; hora exata se o celular conectou em algum momento da viagem, senão data aproximada.
+5. **Alerta grave** (ex.: motor muito quente): painel em tela vermelha + notificação no celular com instrução simples.
+
+## 6. Dados (rascunho)
+
+- **Carro:** modelo (liga à base de veículos), ano, km, cadastro de manutenção.
+- **Viagem:** início/fim, trajeto GPS (opcional), séries OBD amostradas, resumo calculado (máx./médias/tempo acima de limite, consumo, códigos), comentário da IA.
+- **Perfil do "normal" do carro:** faixas aprendidas por estatística (temperatura de estabilização, correções de mistura, consumo por tipo de trajeto).
+- **Manutenção:** itens, prazos, histórico.
+- Fica no celular e no servidor (backup e IA). **A chave da API da IA só no servidor.**
+
+## 7. IA
+
+Ver CLAUDE.md §0 "IA": o código calcula, a IA interpreta; 1 análise por viagem/dia + perguntas sob demanda; custo estimado por carro/mês; protótipo com o modelo mais capaz.
+
+## 8. Privacidade e LGPD
+
+Localização e hábitos de direção são dados pessoais: consentimento claro por tipo de dado, GPS opcional, exportar/apagar dados, controle de quem vê (carro compartilhado). Termos e política de privacidade antes do beta pago.
+
+## 9. Fases
+
+1. Usuário (Renegade 2018) · 2. Namorada (**Jeep Compass, ano a confirmar ~2024**; tem gateway de segurança — leitura padrão deve funcionar, apagar códigos talvez não: confirmar) · 3. Beta fechado 5–10 pessoas · 4. Venda (kit ~R$ 400–500 + assinatura ~R$ 30/mês).
+
+## 10. Em aberto
+
+Nome definitivo · desenho do carro (licença × estilizado × por carroceria) · formato do resumo de viagem · instalação do APK para leigos · atualização do app · base de veículos inicial (quais modelos).
