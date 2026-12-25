@@ -49,11 +49,14 @@ Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · 
 - Cartões rápidos: Simples (km e gasto de hoje) / Completo (líquido do motor, tensão, correção longa, consumo médio).
 - Estado da conexão com o painel.
 
-### 4.2 Viagens
-- Resumo da semana (km, gasto).
-- Lista por dia; cada viagem: origem → destino (pelo GPS), horário, duração, km, consumo, gasto estimado e **comentário da IA** (quando houver algo a dizer).
-- Detalhe da viagem: **mapa do trajeto** com trechos coloridos (consumo, temperatura), gráfico de temperatura/consumo no tempo, picos, códigos de falha que apareceram.
-- Recursos do GPS: "onde estacionei", km mais preciso para os lembretes.
+### 4.2 Viagens — revisada e aprovada em 25/12/2026
+- **Topo:** resumo da semana/mês (km, gasto aproximado, consumo médio) com seletor Semana | Mês; cartão **"Onde estacionei"** (ponto final da última viagem).
+- **Cada viagem:** nome, horário, duração, km, consumo, gasto aproximado; **ícone colorido** quando algo chamou atenção. **Comentário da IA só quando há algo a dizer.**
+  - Simples: km, tempo, gasto e uma frase ("Direção econômica"). Completo: + temperatura máxima, correções de mistura, códigos de falha, consumo por trecho.
+- **Nome da viagem:** o app detecta **lugares frequentes** e pede para a pessoa nomeá-los (Casa, Trabalho, Academia); os demais aparecem **pelo bairro** (geocodificação reversa — escolher serviço e custo).
+- **Detalhe:** mapa do trajeto com trechos coloridos (camada consumo ou temperatura), gráfico no tempo (temperatura, velocidade, consumo) com picos, códigos/alertas e comentário da IA.
+- **Gasto:** quando o app percebe que o tanque subiu (nível de combustível, se o carro informar), **pergunta o preço do litro e o combustível**; até lá usa o último valor informado. Sem nível de combustível no carro: registro manual de abastecimento.
+- **GPS guardado por 90 dias** por padrão (ajustável; apagar a qualquer momento); resumos e números ficam para sempre.
 
 ### 4.3 Manutenção
 - Itens com barra de prazo (km e/ou tempo, o que vencer primeiro): óleo e filtro, rodízio, filtro de ar, arrefecimento, fluido do câmbio, correia etc. — prazos da **base de veículos** (manual do modelo), ajustados para **uso normal × severo** pelo padrão das viagens.
