@@ -76,13 +76,15 @@ Barra inferior com 5 abas: **Início · Viagens · Manutenção · Mecânico · 
 - **Uso justo: ~50 perguntas/mês** na assinatura; acima disso o app avisa e libera no mês seguinte.
 - **Preço de serviços:** a IA pode dar **faixa aproximada**, sempre marcada como variável por região e oficina.
 
-### 4.5 Meu carro
-- Cadastro: marca, modelo, ano, motor/câmbio, km, última troca de óleo (atalho: VIN pelo OBD, quando o carro informa).
-- Painel: parear, estado, versão do firmware.
-- **Perfil Simples × Completo** (vale no app e no painel).
-- Avisos no celular: problemas sérios, lembretes, resumo de cada viagem.
-- Privacidade: GPS liga/desliga, apagar histórico, quem tem acesso ao carro (casal/família).
-- Assinatura (beta em diante).
+### 4.5 Meu carro — revisada e aprovada em 25/12/2026
+1. **Carro:** modelo, ano, motor, km (atualiza sozinha pelas viagens; corrigível pelo hodômetro). Uma página por carro + "adicionar carro".
+2. **Painel:** parear, conexão, brilho, versão do firmware, **perfil do painel** (Simples/Completo, pode diferir do app). **Firmware atualizado pelo app** (celular baixa e envia por Bluetooth), com proteção para nunca travar o painel no meio (duas partições, volta à versão anterior se falhar).
+3. **Perfil do app:** Simples ou Completo.
+4. **Avisos:** problemas sérios (recomendado sempre ligado), lembretes, resumo de viagem.
+5. **Privacidade:** GPS liga/desliga, tempo de guarda (90 dias padrão), exportar meus dados, apagar tudo.
+6. **Compartilhar o carro** (convite por link/código): todos veem **estado do carro, manutenção e alertas**; **trajeto e localização de cada viagem só quem dirigiu vê**, a menos que ative o compartilhamento (evita uso para vigiar alguém).
+7. **Assinatura — cobrada por carro** com painel; convidados não pagam. Plano, próxima cobrança, pagamento, cancelar.
+8. **Ajuda:** tutoriais (instalar o APK, parear, prender o painel) e suporte.
 
 ## 5. Fluxos principais
 
