@@ -48,6 +48,16 @@ Substitui, **para o protótipo**, o ESP32-DevKitC + tela 2,4" + DS3231 + case 3D
 - **iPhone fica de fora por ora:** Safari não tem Web Bluetooth e iOS só instala pela App Store (exceto UE).
 - Pendências do produto: LGPD (termos e consentimento), hospedagem, perfis de veículo genéricos no firmware (não prender ao Renegade).
 
+### Base de veículos e cadastro inicial (decidido em 25/12/2026)
+- **O app já vem com a base de veículos carregada.** Cadastro na primeira abertura: marca → modelo → ano → motor/câmbio → km atual → última troca de óleo (data e km; "não sei" sugere trocar logo). Atalho possível: ler o **VIN pelo OBD** (modo 09) e sugerir o carro — funciona em muitos carros, não em todos; o cadastro manual continua.
+- **Duas camadas:**
+  1. **Dados estruturados** por modelo/ano/motor: intervalos de manutenção (óleo, filtros, arrefecimento, câmbio, correia), especificação de óleo e fluidos, pressão dos pneus, faixa normal de temperatura, defeitos conhecidos (com fonte). **Usados pelo código** → lembretes e avisos funcionam sem IA e sem internet.
+  2. **Texto de manual** para a IA explicar (busca/RAG, só o trecho relevante).
+- **Lembrete de troca de óleo:** o OBD não informa a vida do óleo (nem o hodômetro em todo carro) → o app soma os km pela velocidade do OBD a partir da última troca informada e compara com km/tempo do intervalo, o que vencer primeiro.
+- **Uso normal × severo:** com os dados das viagens (trajetos curtos, trânsito), o app escolhe sozinho o cronograma certo do manual — diferencial.
+- **Dois perfis de tela:** **Simples** (linguagem do dia a dia: "Tudo certo", "Troca de óleo chegando — faltam 350 km ou 12 dias", "Motor esquentando — encoste") para quem não entende de carro, e **Completo** (dados técnicos). Simulação em tamanho real: claude.ai/artifact/EQnRMsPXLBYbAWxdrLZYkF (privado do usuário).
+- **Riscos:** manuais das montadoras têm **direitos autorais** → extrair fatos e escrever explicações próprias, sem distribuir PDFs/texto copiado; **confirmar com advogado** antes de vender. Dado errado pode causar dano → registrar a fonte de cada dado e mostrar "confirme no manual do seu carro". Escala: começar pelos modelos mais vendidos no Brasil + Renegade, com **perfil genérico** (OBD padrão + prazos digitados) para os demais.
+
 ### Ordem de trabalho
 1. Firmware (na Guition): primeira tela + toque → SD e persistência → OBD com mock → BLE com o Vgate e com o celular → carro parado com log bruto.
 2. App: receber, guardar e mostrar as viagens.
